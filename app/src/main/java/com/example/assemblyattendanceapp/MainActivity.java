@@ -139,13 +139,19 @@ public class MainActivity extends AppCompatActivity {
 
                 conn.setRequestMethod("GET");
 
-                conn.getResponseCode();
+                int responseCode = conn.getResponseCode();
 
-                runOnUiThread(() ->
-                        Toast.makeText(this,
-                                "Data saved to Google Sheets",
-                                Toast.LENGTH_LONG).show()
-                );
+                runOnUiThread(() -> {
+
+                    Toast.makeText(this,
+                            "Data saved to Google Sheets",
+                            Toast.LENGTH_LONG).show();
+
+                    // ✅ Reset AFTER successful send
+                    employeeID = "";
+                    workstationID = "";
+
+                });
 
             }
             catch (Exception e) {
@@ -158,15 +164,5 @@ public class MainActivity extends AppCompatActivity {
             }
 
         }).start();
-        runOnUiThread(() -> {
-
-            Toast.makeText(this,
-                    "Data saved to Google Sheets",
-                    Toast.LENGTH_LONG).show();
-
-            employeeID = "";
-            workstationID = "";
-
-        });
     }
 }
